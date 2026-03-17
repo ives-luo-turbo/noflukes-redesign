@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NoFlukes Foundation | Empowering GTA Athletes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #3af0f0;
+      --blue-dark: #1ab8c8;
+      --blue-glow: rgba(58, 240, 240, 0.25);
+      --black: #000;
+      --dark: #0a0a0a;
+      --dark2: #111;
+      --dark3: #181818;
+      --white: #fff;
+      --gray: #999;
+      --light: #e8e8e8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ──────────────────────────────── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 72px;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(58,240,240,0.12);
+      transition: background 0.3s;
+    }
+
+    .nav-logo {
+      height: 44px;
+      filter: drop-shadow(0 0 8px rgba(58,240,240,0.5));
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--light);
+      text-decoration: none;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--blue); }
+
+    .nav-cta {
+      background: var(--blue);
+      color: var(--black) !important;
+      padding: 10px 24px;
+      border-radius: 4px;
+      font-weight: 700 !important;
+      letter-spacing: 1px;
+      transition: background 0.2s, box-shadow 0.2s !important;
+    }
+
+    .nav-cta:hover {
+      background: #fff !important;
+      box-shadow: 0 0 20px var(--blue-glow);
+      color: var(--black) !important;
+    }
+
+    /* ──────────────────────────────── HERO ─── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 40%, rgba(58,240,240,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(58,240,240,0.04) 0%, transparent 60%);
+    }
+
+    /* animated grid */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(58,240,240,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(58,240,240,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+    }
+
+    .lightning-line {
+      position: absolute;
+      top: 0;
+      width: 1px;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent, var(--blue), transparent);
+      opacity: 0;
+      animation: lightning-sweep 6s ease-in-out infinite;
+    }
+    .lightning-line:nth-child(1) { left: 20%; animation-delay: 0s; }
+    .lightning-line:nth-child(2) { left: 50%; animation-delay: 2s; }
+    .lightning-line:nth-child(3) { left: 80%; animation-delay: 4s; }
+
+    @keyframes lightning-sweep {
+      0%, 100% { opacity: 0; transform: scaleY(0); }
+      50% { opacity: 0.15; transform: scaleY(1); }
+    }
+
+    .hero-logo {
+      width: min(480px, 80vw);
+      margin-bottom: 40px;
+      filter: drop-shadow(0 0 30px rgba(58,240,240,0.4));
+      position: relative;
+      z-index: 1;
+      animation: logo-pulse 4s ease-in-out infinite;
+    }
+
+    @keyframes logo-pulse {
+      0%, 100% { filter: drop-shadow(0 0 30px rgba(58,240,240,0.4)); }
+      50% { filter: drop-shadow(0 0 50px rgba(58,240,240,0.7)); }
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(58,240,240,0.1);
+      border: 1px solid rgba(58,240,240,0.3);
+      color: var(--blue);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 40px;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(48px, 8vw, 96px);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -1px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 span { color: var(--blue); }
+
+    .hero p {
+      max-width: 600px;
+      font-size: 18px;
+      line-height: 1.7;
+      color: #bbb;
+      margin-bottom: 44px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: var(--black);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 16px 40px;
+      border-radius: 4px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s;
+      box-shadow: 0 0 30px rgba(58,240,240,0.2);
+    }
+
+    .btn-primary:hover {
+      background: var(--white);
+      box-shadow: 0 0 50px rgba(58,240,240,0.4);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 16px 40px;
+      border-radius: 4px;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.3);
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      transform: translateY(-2px);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: #555;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      z-index: 1;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    .hero-scroll::after {
+      content: '';
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, #555, transparent);
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ──────────────────────────────── STATS ─── */
+    .stats {
+      padding: 80px 48px;
+      background: var(--dark2);
+      border-top: 1px solid rgba(58,240,240,0.1);
+      border-bottom: 1px solid rgba(58,240,240,0.1);
+    }
+
+    .stats-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: rgba(58,240,240,0.08);
+    }
+
+    .stat-item {
+      background: var(--dark2);
+      padding: 48px 32px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 64px;
+      font-weight: 900;
+      color: var(--blue);
+      line-height: 1;
+      display: block;
+      text-shadow: 0 0 20px rgba(58,240,240,0.3);
+    }
+
+    .stat-label {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #888;
+      margin-top: 8px;
+    }
+
+    /* ──────────────────────────────── MISSION ─── */
+    .mission {
+      padding: 120px 48px;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--blue);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .section-tag::before {
+      content: '//';
+      margin-right: 8px;
+      opacity: 0.5;
+    }
+
+    h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(36px, 4vw, 56px);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 0.95;
+      margin-bottom: 24px;
+    }
+
+    h2 em { color: var(--blue); font-style: normal; }
+
+    .mission-text p {
+      color: #999;
+      font-size: 17px;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .mission-visual {
+      position: relative;
+    }
+
+    .founder-card {
+      background: var(--dark3);
+      border: 1px solid rgba(58,240,240,0.15);
+      border-radius: 12px;
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .founder-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue), transparent);
+    }
+
+    .founder-quote {
+      font-size: 22px;
+      line-height: 1.5;
+      font-weight: 300;
+      color: var(--white);
+      margin-bottom: 28px;
+    }
+
+    .founder-quote strong {
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .founder-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      display: block;
+    }
+
+    .founder-title {
+      font-size: 13px;
+      color: #666;
+      letter-spacing: 1px;
+      display: block;
+      margin-top: 4px;
+    }
+
+    .nba-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(58,240,240,0.08);
+      border: 1px solid rgba(58,240,240,0.2);
+      border-radius: 4px;
+      padding: 8px 16px;
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--blue);
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .nba-badge span { color: #888; font-weight: 400; }
+
+    /* ──────────────────────────────── TIMELINE ─── */
+    .timeline-section {
+      padding: 120px 48px;
+      background: var(--dark2);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 80px;
+    }
+
+    .timeline {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+
+    .timeline-item {
+      background: var(--dark3);
+      padding: 40px 32px;
+      position: relative;
+      transition: background 0.3s;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: rgba(58,240,240,0.15);
+      transition: background 0.3s;
+    }
+
+    .timeline-item:hover { background: #161616; }
+    .timeline-item:hover::before { background: var(--blue); }
+
+    .timeline-year {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--blue);
+      display: block;
+      margin-bottom: 12px;
+      opacity: 0.6;
+    }
+
+    .timeline-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      line-height: 1.1;
+    }
+
+    .timeline-desc {
+      font-size: 14px;
+      color: #888;
+      line-height: 1.7;
+    }
+
+    /* ──────────────────────────────── PROGRAMS ─── */
+    .programs {
+      padding: 120px 48px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 60px;
+    }
+
+    .program-card {
+      background: var(--dark3);
+      padding: 40px 32px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s;
+      cursor: default;
+    }
+
+    .program-card:hover {
+      background: #161616;
+      transform: translateY(-4px);
+    }
+
+    .program-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--blue);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+      transform-origin: left;
+    }
+
+    .program-card:hover::before { transform: scaleX(1); }
+
+    .program-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      background: rgba(58,240,240,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      font-size: 24px;
+    }
+
+    .program-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .program-desc {
+      font-size: 14px;
+      color: #888;
+      line-height: 1.7;
+    }
+
+    /* ──────────────────────────────── NBA CONNECTION ─── */
+    .nba-section {
+      padding: 120px 48px;
+      background: var(--dark2);
+      overflow: hidden;
+    }
+
+    .nba-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .nba-players {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .player-card {
+      background: var(--dark3);
+      border: 1px solid rgba(58,240,240,0.1);
+      border-radius: 8px;
+      padding: 28px 24px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .player-card:hover {
+      border-color: rgba(58,240,240,0.4);
+      box-shadow: 0 0 30px rgba(58,240,240,0.05);
+    }
+
+    .player-number {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 48px;
+      font-weight: 900;
+      color: var(--blue);
+      opacity: 0.3;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .player-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .player-team {
+      font-size: 12px;
+      color: var(--blue);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .nba-text .mission-text p { margin-bottom: 20px; }
+
+    /* ──────────────────────────────── GET INVOLVED ─── */
+    .get-involved {
+      padding: 120px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .get-involved::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 70% at 50% 50%, rgba(58,240,240,0.04) 0%, transparent 70%);
+    }
+
+    .get-involved .section-header { margin-bottom: 60px; }
+
+    .cards-row {
+      display: flex;
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+      justify-content: center;
+    }
+
+    .action-card {
+      flex: 1;
+      max-width: 400px;
+      background: var(--dark3);
+      border: 1px solid rgba(58,240,240,0.1);
+      border-radius: 12px;
+      padding: 48px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+
+    .action-card:hover {
+      border-color: rgba(58,240,240,0.3);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+
+    .action-card.featured {
+      border-color: rgba(58,240,240,0.3);
+      background: linear-gradient(135deg, rgba(58,240,240,0.06) 0%, var(--dark3) 100%);
+    }
+
+    .action-card.featured::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--blue);
+    }
+
+    .action-icon { font-size: 36px; margin-bottom: 20px; }
+
+    .action-card h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .action-card p {
+      color: #888;
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    /* ──────────────────────────────── FOOTER ─── */
+    footer {
+      background: var(--dark2);
+      border-top: 1px solid rgba(58,240,240,0.1);
+      padding: 60px 48px 40px;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 60px;
+    }
+
+    .footer-logo {
+      height: 48px;
+      margin-bottom: 20px;
+      filter: drop-shadow(0 0 8px rgba(58,240,240,0.3));
+    }
+
+    .footer-about {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-link {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray);
+      text-decoration: none;
+      font-size: 16px;
+      transition: all 0.2s;
+    }
+
+    .social-link:hover {
+      background: rgba(58,240,240,0.1);
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .footer-col h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-col a {
+      color: #666;
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover { color: var(--blue); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding-top: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-bottom p { color: #444; font-size: 13px; }
+    .footer-bottom a { color: var(--blue); text-decoration: none; }
+
+    /* ──────────────────────────────── DIVIDER ─── */
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: var(--blue);
+      margin: 16px 0 32px;
+    }
+
+    .divider.center { margin: 16px auto 32px; }
+
+    /* ──────────────────────────────── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .mission { grid-template-columns: 1fr; gap: 40px; }
+      .timeline { grid-template-columns: repeat(2, 1fr); }
+      .programs-grid { grid-template-columns: 1fr; }
+      .nba-inner { grid-template-columns: 1fr; gap: 40px; }
+      .cards-row { flex-direction: column; align-items: center; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 100px 20px 60px; }
+      .stats { padding: 60px 20px; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .mission, .programs, .nba-section .nba-inner, .timeline-section, .get-involved { padding: 80px 24px; }
+      .timeline { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ──────── NAV ──────── -->
+<nav>
+  <img src="https://www.noflukes.com/logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'" class="nav-logo" alt="NoFlukes" />
+  <div style="display:none; font-family:'Barlow Condensed',sans-serif; font-size:28px; font-weight:900; color:#3af0f0; letter-spacing:2px;">NØFLUKES</div>
+  <ul class="nav-links">
+    <li><a href="#mission">Mission</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#nba">NBA Connection</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://www.noflukes.com/volunteer" class="nav-cta">Get Involved</a></li>
+  </ul>
+</nav>
+
+<!-- ──────── HERO ──────── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="lightning-line"></div>
+  <div class="lightning-line"></div>
+  <div class="lightning-line"></div>
+
+  <span class="hero-tag">Toronto-Based Non-Profit &bull; Est. 2012</span>
+
+  <img
+    src="https://static.wixstatic.com/media/993b9d_d1f85a1fdb4c41399ae7b80ce30da62e~mv2.png"
+    onerror="this.style.display='none'; this.nextElementSibling.style.display='block'"
+    class="hero-logo"
+    alt="NoFlukes Foundation"
+  />
+  <h1 style="display:none; font-family:'Barlow Condensed',sans-serif; font-size:clamp(48px,8vw,96px); font-weight:900; color:#fff; text-transform:uppercase; margin-bottom:28px; z-index:1; position:relative;">NØ<span style="color:#3af0f0;">FLUKES</span></h1>
+
+  <h1>Building Champions<br /><em>On & Off</em> The Court</h1>
+
+  <p>
+    The NoFlukes Foundation provides financial, emotional, and educational support to
+    GTA athletes — giving youth from underserved communities access to elite training,
+    mentorship, and life-changing opportunities.
+  </p>
+
+  <div class="hero-btns">
+    <a href="https://www.noflukes.com/volunteer" class="btn-primary">Get Involved</a>
+    <a href="#mission" class="btn-outline">Learn More</a>
+  </div>
+
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- ──────── STATS ──────── -->
+<section class="stats">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <span class="stat-num">10+</span>
+      <span class="stat-label">Years of Impact</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">100s</span>
+      <span class="stat-label">Athletes Supported</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">3</span>
+      <span class="stat-label">NBA Stars Connected</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">Free</span>
+      <span class="stat-label">All Programming</span>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── MISSION ──────── -->
+<section class="mission" id="mission">
+  <div class="mission-text">
+    <span class="section-tag">Our Mission</span>
+    <h2>More Than<br /><em>Basketball</em></h2>
+    <div class="divider"></div>
+    <p>
+      The NoFlukes Foundation is a Toronto-based non-profit dedicated to unlocking the
+      potential of GTA athletes. We believe that access to opportunity should never be
+      a matter of luck — or a fluke.
+    </p>
+    <p>
+      We deliver professional-grade jerseys, warm meals, elite training environments,
+      and real mentorship from NBA-connected talent — entirely free of charge to the
+      youth who need it most.
+    </p>
+    <p>
+      By addressing financial barriers, food insecurity, and school readiness alongside
+      athletic development, we strengthen the entire family unit and build long-term
+      community stability.
+    </p>
+  </div>
+
+  <div class="mission-visual">
+    <div class="founder-card">
+      <p class="founder-quote">
+        "We were a dependable presence rather than a one-time intervention.
+        <strong>That consistency is what builds trust — and trust is what changes lives.</strong>"
+      </p>
+      <span class="founder-name">Vaughan Alexander</span>
+      <span class="founder-title">Founder, NoFlukes Foundation</span>
+      <div class="nba-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+        Father of Shai & Thomasi Gilgeous-Alexander
+        <span>&bull;</span>
+        Uncle of Nickeil Alexander-Walker
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── IMPACT TIMELINE ──────── -->
+<section class="timeline-section" id="impact">
+  <div class="section-header">
+    <span class="section-tag">Impact Statement</span>
+    <h2>A Decade of<br /><em>Real Change</em></h2>
+    <div class="divider center"></div>
+    <p style="color:#888; font-size:16px; line-height:1.7;">From grassroots beginnings to NBA-powered mentorship — our journey has always been about showing up.</p>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <span class="timeline-year">2012–2022</span>
+      <div class="timeline-title">Grassroots Beginnings</div>
+      <p class="timeline-desc">
+        For over a decade before formally launching, NoFlukes operated as a grassroots family
+        embedded in the Sparroways community. Barbecues, trust-building, and consistent
+        presence proved we were a community fixture — not a one-time event.
+      </p>
+    </div>
+
+    <div class="timeline-item">
+      <span class="timeline-year">2023–24</span>
+      <div class="timeline-title">Official Launch & Competition</div>
+      <p class="timeline-desc">
+        We launched flagship events like the "Shoot Your Shot" tournament — providing elite,
+        competitive experiences entirely free of charge. Professional-grade jerseys, warm meals,
+        and big-stage confidence for every athlete.
+      </p>
+    </div>
+
+    <div class="timeline-item">
+      <span class="timeline-year">2025</span>
+      <div class="timeline-title">Star Power & Mentorship</div>
+      <p class="timeline-desc">
+        Leveraging unique proximity to NBA talent, we now offer youth direct access to mentorship
+        from stars like Shai Gilgeous-Alexander and Nickeil Alexander-Walker — reshaping
+        self-perception and opening doors rarely accessible in underserved communities.
+      </p>
+    </div>
+
+    <div class="timeline-item">
+      <span class="timeline-year">2026</span>
+      <div class="timeline-title">Future Infrastructure</div>
+      <p class="timeline-desc">
+        "Shoot Your Shot Three," "Jump Through Hoops," and our new "After Hours Camps" — a
+        full year of opportunity and personal growth, ensuring no athlete has to wait for
+        their chance to shine.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── PROGRAMS ──────── -->
+<section class="programs" id="programs">
+  <div class="section-header" style="text-align:left; max-width:100%;">
+    <span class="section-tag">Our Programs</span>
+    <h2>What We <em>Do</em></h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="programs-grid">
+    <div class="program-card">
+      <div class="program-icon">🏀</div>
+      <div class="program-title">Shoot Your Shot</div>
+      <p class="program-desc">
+        Our flagship tournament series gives GTA youth the chance to compete in a professional
+        environment — complete with elite gear, coaching, and exposure. Entirely free to participate.
+      </p>
+    </div>
+
+    <div class="program-card">
+      <div class="program-icon">🌙</div>
+      <div class="program-title">After Hours Runs</div>
+      <p class="program-desc">
+        Targeting the city's highest-risk hours — Saturday nights — our After Hours Runs provide
+        a safe, structured environment combining elite basketball training with life skills education.
+        We turn dangerous time into growth.
+      </p>
+    </div>
+
+    <div class="program-card">
+      <div class="program-icon">🎓</div>
+      <div class="program-title">Community Care & Education</div>
+      <p class="program-desc">
+        Beyond the court: holiday turkey drives, educational scholarships, and school-readiness
+        programs that address food insecurity and structural barriers — strengthening the entire
+        family, not just the athlete.
+      </p>
+    </div>
+
+    <div class="program-card">
+      <div class="program-icon">🏆</div>
+      <div class="program-title">Jump Through Hoops</div>
+      <p class="program-desc">
+        A challenge-based initiative that pushes athletes past their perceived limits — building
+        resilience, discipline, and the mental fortitude it takes to succeed at the highest level.
+      </p>
+    </div>
+
+    <div class="program-card">
+      <div class="program-icon">⭐</div>
+      <div class="program-title">NBA Mentorship Access</div>
+      <p class="program-desc">
+        Direct access to conversations, clinics, and mentorship from active NBA players.
+        These interactions are intentionally designed to reshape self-perception and open doors
+        that are rarely accessible to youth in underserved communities.
+      </p>
+    </div>
+
+    <div class="program-card">
+      <div class="program-icon">🏕️</div>
+      <div class="program-title">After Hours Camps</div>
+      <p class="program-desc">
+        Launching 2026 — a full-program evening camp experience providing a safe, engaging
+        environment for youth after school hours. Skills training meets life-readiness in a
+        structured community setting.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── NBA CONNECTION ──────── -->
+<section class="nba-section" id="nba">
+  <div class="nba-inner">
+    <div class="nba-text">
+      <span class="section-tag">The Alexander Family Legacy</span>
+      <h2>Where NBA Greatness<br /><em>Meets Community</em></h2>
+      <div class="divider"></div>
+      <div class="mission-text">
+        <p>
+          The NoFlukes Foundation's connection to the NBA isn't just a story — it's the
+          foundation's greatest asset. Founder Vaughan Alexander is the father of
+          two active NBA players and uncle to another, giving the foundation unparalleled
+          proximity to elite talent.
+        </p>
+        <p>
+          These athletes don't just lend their names — they show up. Youth in the GTA get
+          genuine access to the people they watch on TV, creating the belief that greatness
+          is possible from where they come from.
+        </p>
+      </div>
+      <a href="https://www.noflukes.com/general-6" class="btn-outline" style="display:inline-block; margin-top:8px;">View Full Impact Report</a>
+    </div>
+
+    <div class="nba-players">
+      <div class="player-card">
+        <div class="player-number">#2</div>
+        <div class="player-name">Shai Gilgeous-Alexander</div>
+        <div class="player-team">OKC Thunder &bull; MVP Finalist</div>
+      </div>
+
+      <div class="player-card">
+        <div class="player-number">#5</div>
+        <div class="player-name">Thomasi Gilgeous-Alexander</div>
+        <div class="player-team">NBA Player</div>
+      </div>
+
+      <div class="player-card" style="grid-column: span 2;">
+        <div class="player-number">#6</div>
+        <div class="player-name">Nickeil Alexander-Walker</div>
+        <div class="player-team">Minnesota Timberwolves</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── GET INVOLVED ──────── -->
+<section class="get-involved" id="contact">
+  <div class="section-header">
+    <span class="section-tag">Join The Movement</span>
+    <h2>Be Part of<br /><em>Something Real</em></h2>
+    <div class="divider center"></div>
+    <p style="color:#888; font-size:16px; line-height:1.7; max-width:480px; margin:0 auto;">
+      Whether you volunteer, donate, or spread the word — every action helps a GTA athlete
+      find their path. No flukes. Just effort.
+    </p>
+  </div>
+
+  <div class="cards-row">
+    <div class="action-card featured">
+      <div class="action-icon">🤝</div>
+      <h3>Volunteer</h3>
+      <p>
+        Join our team and be a direct presence in the lives of GTA youth. We need coaches,
+        mentors, event organizers, and community builders.
+      </p>
+      <a href="https://www.noflukes.com/volunteer" class="btn-primary">Volunteer Now</a>
+    </div>
+
+    <div class="action-card">
+      <div class="action-icon">✉️</div>
+      <h3>Get In Touch</h3>
+      <p>
+        Partnerships, sponsorships, media inquiries, or just want to learn more?
+        We'd love to hear from you.
+      </p>
+      <a href="mailto:info@noflukes.com" class="btn-outline">info@noflukes.com</a>
+    </div>
+  </div>
+</section>
+
+<!-- ──────── FOOTER ──────── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div style="font-family:'Barlow Condensed',sans-serif; font-size:32px; font-weight:900; color:#3af0f0; letter-spacing:2px; text-shadow: 0 0 20px rgba(58,240,240,0.3); margin-bottom:16px;">NØFLUKES</div>
+        <p class="footer-about">
+          A Toronto-based non-profit providing financial, emotional, and educational
+          support to GTA athletes. Founded by Vaughan Alexander.
+        </p>
+        <div class="footer-social">
+          <a href="https://www.instagram.com/noflukesfoundation/" class="social-link" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="https://www.noflukes.com">Home</a></li>
+          <li><a href="https://www.noflukes.com/general-6">Impact</a></li>
+          <li><a href="https://www.noflukes.com/initiatives">Initiatives</a></li>
+          <li><a href="https://www.noflukes.com/volunteer">Volunteer</a></li>
+          <li><a href="https://www.noflukes.com/contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Programs</h4>
+        <ul>
+          <li><a href="#">Shoot Your Shot</a></li>
+          <li><a href="#">After Hours Runs</a></li>
+          <li><a href="#">Jump Through Hoops</a></li>
+          <li><a href="#">After Hours Camps</a></li>
+          <li><a href="#">NBA Mentorship</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:info@noflukes.com">info@noflukes.com</a></li>
+          <li><a href="https://www.instagram.com/noflukesfoundation/">@noflukesfoundation</a></li>
+          <li><a href="https://www.noflukes.com/cog">CoG Program</a></li>
+          <li><a href="https://www.noflukes.com/helps">Alexander Helps</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 NoFlukes Foundation. All rights reserved. Toronto, ON.</p>
+      <p>Redesign concept — original site at <a href="https://www.noflukes.com" target="_blank">noflukes.com</a></p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
